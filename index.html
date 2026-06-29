@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Fake Call</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================== -->
+  <!-- DIAL PAD SCREEN -->
+  <!-- ============================== -->
+  <div id="dialer-screen" class="screen active">
+
+    <div class="status-bar"></div>
+
+    <!-- Number display area -->
+    <div class="number-display-wrap">
+      <input type="text" id="number-display" class="number-display" readonly placeholder="">
+      <button id="backspace-btn" class="backspace-btn" aria-label="Backspace">⌫</button>
+    </div>
+
+    <!-- Error message (shown on invalid number) -->
+    <div id="invalid-msg" class="invalid-msg">Invalid Number</div>
+
+    <!-- Dial pad grid -->
+    <div class="keypad">
+      <button class="key" data-digit="1"><span class="num">1</span></button>
+      <button class="key" data-digit="2"><span class="num">2</span><span class="sub">ABC</span></button>
+      <button class="key" data-digit="3"><span class="num">3</span><span class="sub">DEF</span></button>
+
+      <button class="key" data-digit="4"><span class="num">4</span><span class="sub">GHI</span></button>
+      <button class="key" data-digit="5"><span class="num">5</span><span class="sub">JKL</span></button>
+      <button class="key" data-digit="6"><span class="num">6</span><span class="sub">MNO</span></button>
+
+      <button class="key" data-digit="7"><span class="num">7</span><span class="sub">PQRS</span></button>
+      <button class="key" data-digit="8"><span class="num">8</span><span class="sub">TUV</span></button>
+      <button class="key" data-digit="9"><span class="num">9</span><span class="sub">WXYZ</span></button>
+
+      <button class="key" data-digit="*"><span class="num">*</span></button>
+      <button class="key" data-digit="0"><span class="num">0</span><span class="sub">+</span></button>
+      <button class="key" data-digit="#"><span class="num">#</span></button>
+    </div>
+
+    <!-- Call button -->
+    <div class="call-btn-wrap">
+      <button id="call-btn" class="call-btn" aria-label="Call">
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          <path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================== -->
+  <!-- CALLING SCREEN (full screen) -->
+  <!-- ============================== -->
+  <div id="call-screen" class="screen">
+
+    <div class="status-bar"></div>
+
+    <div class="call-info">
+      <div class="call-status" id="call-status">Calling...</div>
+      <div class="avatar-wrap">
+        <div class="avatar-pulse"></div>
+        <div class="avatar-pulse delay"></div>
+        <div class="avatar">
+          <img id="avatar-img" src="img/profile.jpg" alt="Shuvo Das" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="avatar-fallback">SD</div>
+        </div>
+      </div>
+      <div class="caller-name">Shuvo Das</div>
+      <div class="caller-number">01782019073</div>
+      <div class="call-timer" id="call-timer">00:00</div>
+    </div>
+
+    <!-- In-call control grid -->
+    <div class="control-grid">
+      <button class="control-btn" id="speaker-btn" data-action="speaker">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <span>Speaker</span>
+      </button>
+
+      <button class="control-btn" id="mute-btn" data-action="mute">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zm-9.89-9.89L7.89 3.4 11 6.51v.49l-1.5-1.5L9 5l-6 6v2h2l5 5v-3.5l4.18 4.18c-.65.49-1.38.88-2.18 1.11v2.06c1.34-.3 2.57-.92 3.61-1.78l1.85 1.85 1.41-1.41L4.41 1.5 3 2.91l3.61 3.61zM9 12.5l-1-1H6v-1l1-1 1 1v1.5z"/></svg>
+        <span>Mute</span>
+      </button>
+
+      <button class="control-btn" id="bluetooth-btn" data-action="bluetooth">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M17.71 7.71L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88z"/></svg>
+        <span>Bluetooth</span>
+      </button>
+
+      <button class="control-btn" id="keypad-btn" data-action="keypad">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 19c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0-7c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0-7c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM5.5 19c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0-7c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0-7c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM18.5 19c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0-7c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0-7c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/></svg>
+        <span>Keypad</span>
+      </button>
+
+      <button class="control-btn" id="hold-btn" data-action="hold">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <span>Hold</span>
+      </button>
+
+      <button class="control-btn" id="addcall-btn" data-action="addcall">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20 8h-3V5h-2v3h-3v2h3v3h2v-3h3V8zM4 8h6v2H4z" /><path fill="currentColor" d="M9.41 13.41c-1.13.37-2.36.59-3.41.59-.55 0-1 .45-1 1v3.5c0 .55.45 1 1 1C12.07 19.5 19.5 12.07 19.5 5.5c0-.55-.45-1-1-1H15c-.55 0-1 .45-1 1 0 1.05-.22 2.28-.59 3.41" opacity="0"/></svg>
+        <span>Add Call</span>
+      </button>
+
+      <button class="control-btn" id="videocall-btn" data-action="videocall">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+        <span>Video Call</span>
+      </button>
+
+      <!-- End Call - the only functional button -->
+      <button class="control-btn end-call-btn" id="end-call-btn" data-action="endcall">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" transform="rotate(135 12 12)"/></svg>
+        <span>End</span>
+      </button>
+    </div>
+
+    <!-- "Call Ended" overlay -->
+    <div id="call-ended-overlay" class="call-ended-overlay">
+      <div class="call-ended-text">Call Ended</div>
+    </div>
+  </div>
+
+  <!-- Audio elements -->
+  <audio id="ringing-audio" src="audio/ringing.mp3" preload="auto"></audio>
+  <audio id="call-audio" src="audio/lol.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
